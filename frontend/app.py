@@ -1852,24 +1852,18 @@ def llm_prompt(*params):
         logging.info(f'[llm_prompt] >> got params: {params} ')
 
 
-        vllm_start_response = requests.post(BACKEND_URL, json={
-            "method":"start",
-            "model":"container_vllm_xoo"
-        }, timeout=60)
+
 
 
         print(f'[llm_prompt] vllm_start_response: {vllm_start_response} ...')
         logging.info(f'[llm_prompt] vllm_start_response: {vllm_start_response} ...')
 
-
         response = requests.post(VLLM_URL, json={
             "method": "status"
         }, timeout=600)
 
-
         print(f'[llm_prompt] response: {response} ...')
         logging.info(f'[llm_prompt] response: {response} ...')
-
 
         if response.status_code == 200:          
             print(f'[llm_prompt] >> got response == 200 ... {response}')
@@ -1877,6 +1871,38 @@ def llm_prompt(*params):
         else:
             print(f'[llm_prompt] >> got response != 200 ... {response}')
             logging.info(f'[llm_prompt] >> got response != 200 ... {response}')
+            vllm_start_response = requests.post(BACKEND_URL, json={
+                "method":"start",
+                "model":"container_vllm_xoo"
+            }, timeout=60)
+
+            response = requests.post(VLLM_URL, json={
+                "method": "status"
+            }, timeout=600)
+
+            print(f'[llm_prompt] response: {response} ...')
+            logging.info(f'[llm_prompt] response: {response} ...')
+
+
+            if response.status_code == 200:          
+                print(f'[llm_prompt] >> got response == 200 ... {response}')
+                logging.info(f'[llm_prompt] >> got response == 200 ... {response}')
+            else:
+                print(f'[llm_prompt] >> got response != 200 ... {response}')
+                logging.info(f'[llm_prompt] >> got response != 200 ... {response}')
+                vllm_start_response = requests.post(BACKEND_URL, json={
+                    "method":"start",
+                    "model":"container_vllm_xoo"
+                }, timeout=60)
+
+                response = requests.post(VLLM_URL, json={
+                    "method": "status"
+                }, timeout=600)
+
+                print(f'[llm_prompt] response: {response} ...')
+                logging.info(f'[llm_prompt] response: {response} ...')
+
+
 
         req_params = PromptComponents(*params)
 
